@@ -1,0 +1,1281 @@
+---
+type TutorialTable = {
+  title?: string;
+  headers: string[];
+  rows: string[][];
+  collapsible?: boolean;
+  initiallyOpen?: boolean;
+};
+
+type Task = {
+  text?: string;
+  heading?: string;
+  complement?: {
+    title?: string;
+    items?: string[];
+    table?: TutorialTable;
+  };
+};
+
+type TutorialSection = {
+  number: string;
+  title: string;
+  description: string;
+  tasks: Task[];
+};
+
+const sections: TutorialSection[] = [
+  {
+    number: "01",
+    title: "Preparação do projeto",
+    description: "Organize o ambiente antes de começar.",
+    tasks: [
+      {
+        text: "Abra o After Effects e importe o arquivo PNG do seu logotipo com fundo transparente.",
+      },
+      {
+        text: `Crie uma nova composição usando o atalho <span class="highlight">Ctrl + N </span> (ou clique com o botão direito no painel Project <strong> New Composition </strong>).`,
+        complement: {
+          title: "Configuração sugerida:",
+          items: [
+            "Resolução: 1920×1080 (Full HD)",
+            "Frame Rate: 30 fps",
+            "Duração: 5 segundos",
+          ],
+        },
+      },
+      {
+        text: "Arraste a imagem do logotipo do painel Project para a <strong>Timeline.</strong>",
+      },
+      {
+        text: `Crie uma camada sólida escura em <strong>Layer > New > Solid</strong><span class="highlight">(Ctrl + Y)</span>, escolha uma cor preta ou cinza-escuro e posicione-a abaixo da camada do logotipo para servir de plano de fundo.`,
+      },
+    ],
+  },
+
+  {
+    number: "02",
+    title: "Gerar o traçado automático — Auto-trace",
+    description: "Prepare os elementos que serão utilizados.",
+    tasks: [
+      {
+        text: "Selecione a camada do logotipo na Timeline. Acesse o menu superior e clique em <strong>Layer > Auto-trace…</strong>",
+      },
+      {
+        text: "Configure as propriedades da janela conforme a tabela abaixo:",
+        complement: {
+          table: {
+            title: "Configurações do Auto-trace",
+            collapsible: true,
+            initiallyOpen: false,
+
+            headers: ["Parâmetro", "Valor sugerido", "Finalidade"],
+
+            rows: [
+              [
+                "Time Span",
+                "Current Frame",
+                "Analisa apenas o quadro estático do logotipo.",
+              ],
+              [
+                "Channel",
+                "Alpha",
+                "Lê o contorno exato da transparência do PNG.",
+              ],
+              [
+                "Tolerance",
+                "1 a 2 px",
+                "Use <strong>1 px</strong> para baixa resolução e <strong>1.5 ou 2 px</strong> para alta resolução.",
+              ],
+              [
+                "Minimum Area",
+                "10 px",
+                "Ignora ruídos ou artefatos menores que 10 pixels.",
+              ],
+              [
+                "Threshold",
+                "100%",
+                "Define o limite exato de opacidade para o recorte.",
+              ],
+              [
+                "Corner Roundness",
+                "0%",
+                "Preserva os cantos vivos e a precisão do desenho original.",
+              ],
+              [
+                "Apply to new layer",
+                "Marcado",
+                "Cria uma nova camada contendo exclusivamente as máscaras geradas.",
+              ],
+            ],
+          },
+        },
+      },
+      {
+        text: "Clique em <strong>OK</strong> para gerar a camada com os contornos convertidos em máscaras.",
+      },
+    ],
+  },
+
+  {
+    number: "03",
+    title: "Transferir as máscaras para uma camada expandida",
+    description: "Prepare os elementos que serão utilizados. Ajustar resumo!",
+    tasks: [
+      {
+        text: `Crie um novo sólido em <strong>Layer > New > Solid</strong> <span class="highlight">(Ctrl + Y)</span> e nomeie-o como <span class="highlight">Logo máscaras.</span>`,
+      },
+
+      {
+        text: `Na janela de criação do sólido, marque a opção <strong>Lock Aspect Ratio</strong> e insira o operador <span class="highlight">*4</span> no campo de largura (exemplo: <span class="highlight">1920*4</span>).`,
+        complement: {
+          title: "Nota:",
+          items: [
+            "Expandir o tamanho desta camada evita que o brilho intenso (glow) do efeito seja cortado nas bordas da composição.",
+          ],
+        },
+      },
+
+      {
+        text: "Clique em <strong>OK</strong> (a tela da composição ficará temporariamente preenchida pela cor do sólido).",
+      },
+      {
+        text: `Selecione a camada gerada pelo <strong>Auto-trace</strong>, abra a propriedade <strong>Masks</strong>, selecione todas as máscaras geradas e copie-as (<span class="highlight">Ctrl + C</span>).`,
+      },
+      {
+        text: `Selecione a nova camada <span class="highlight">Logo máscaras</span> e cole as máscaras (<span class="highlight">Ctrl + V</span>).`,
+      },
+      {
+        text: "Desative a visualização (clicando no ícone do olho) da camada original do logotipo PNG e da camada intermediária do Auto-trace.",
+      },
+    ],
+  },
+
+  {
+    number: "04",
+    title: "Aplicação do efeito",
+    description: "Configure os elementos da animação.",
+    tasks: [
+      {
+        text: `Com a camada <span class="highlight">Logo máscaras</span> selecionada, acesse <strong>Effect > Video Copilot > Saber</strong> (ou busque por "Saber" no painel Effects & Presets e arraste para a camada).`,
+      },
+      {
+        text: "No painel <strong>Effect Controls</strong>, ajuste os seguintes parâmetros:",
+      },
+      {
+        text: "<strong>Customize Core > Core Type</strong>: Mude para <strong>Layer Masks</strong> (isso faz o feixe de luz seguir o contorno das máscaras).",
+      },
+      {
+        text: "<strong>Preset</strong>: Selecione <strong>Neon</strong> (você também pode testar opções como Energy ou Solar).",
+      },
+      {
+        text: "<strong>Glow Color</strong>: Selecione a cor desejada ou utilize a ferramenta conta-gotas para capturar a cor original do logotipo.",
+      },
+      {
+        text: "<strong>Glow Intensity</strong>: Reduza para o intervalo entre 30% e 50% para manter a definição das formas do logotipo sem estourar o brilho.",
+      },
+      {
+        text: "<strong>Flicker > Flicker Intensity</strong>: Ajuste entre 50% e 70% para simular a oscilação de corrente elétrica de um tubo de neon real.",
+      },
+    ],
+  },
+
+  {
+    number: "05",
+    title: "Animar o desenho e o fluxo do neon",
+    description: "AJUSTAR ESTE TEXTO! Configure os elementos da animação.",
+    tasks: [
+      {
+        text: `No painel <strong>Effect Controls</strong>, abra a seção <strong>Customize Core</strong>:`,
+      },
+
+      {
+        text: `<strong>Start Size</strong>: Ajuste para <strong>50%</strong>.`,
+      },
+      {
+        text: `<strong>End Size</strong>: Ajuste para <strong>120%</strong> (essa variação cria uma espessura orgânica ao longo do feixe).`,
+      },
+
+      {
+        heading: "Animação de Entrada (Start Offset)",
+      },
+
+      {
+        text: `Vá para o tempo <span class="highlight">00:00</span> na timeline.`,
+      },
+      {
+        text: "Altere <strong>Start Offset</strong> para <strong>100%</strong> (o contorno desaparecerá) e clique no ícone do cronômetro para ativar o keyframe.",
+      },
+      {
+        text: `Avance a agulha da timeline para aproximadamente <span class="highlight">02:00</span> segundos e mude o valor de <strong>Start Offset</strong> para <strong>0%</strong> (o neon será desenhado na tela).`,
+      },
+
+      {
+        heading: "Animação de Saída (End Offset)",
+      },
+      {
+        text: `Posicione a agulha um pouco antes da animação de entrada terminar (ex: <span class="highlight">01:15</span>).`,
+      },
+      {
+        text: "Ative o keyframe do parâmetro <strong>End Offset</strong> mantendo o valor em <strong>100%</strong>.",
+      },
+      {
+        text: `Avance para o tempo entre <span class="highlight">02:30</span> e <span class="highlight">03:00</span> segundos e mude o <strong>End Offset</strong> para <strong>0%</strong> (o traço começará a apagar a partir do ponto inicial).`,
+      },
+
+      {
+        heading: "Suavização do movimento",
+      },
+
+      {
+        text: `Selecione a camada <span class="highlight">Logo máscaras</span> e pressione a tecla <span class="highlight">U</span> para exibir todos os keyframes ativos.`,
+      },
+      {
+        text: `Selecione todos os keyframes visíveis e pressione <span class="highlight">F9</span> (Easy Ease) para aplicar uma aceleração e desaceleração suave às animações.`,
+      },
+    ],
+  },
+
+  {
+    number: "06",
+    title: "Finalizar transparência e permanência em tela",
+    description: "AJUSTAR ESTE TEXTO! Configure os elementos da animação.",
+    tasks: [
+      {
+        text: `<strong>Manter o Neon Aceso</strong>: Caso deseje que o logotipo permaneça continuamente aceso na tela após ser desenhado, selecione e deletar os keyframes criados para o parâmetro <strong>End Offset</strong>.`,
+      },
+
+      {
+        heading: "Integrar com Fundo Transparente ou Camadas Inferiores:",
+      },
+      {
+        text: "No painel <strong>Effect Controls</strong> do Saber, expanda a seção <strong>Render Settings > Composite Settings.</strong>",
+      },
+      {
+        text: "Altere a opção de <strong>Black</strong> para <strong>Transparent</strong>. Isso permite visualização e composição com camadas posicionadas abaixo, facilitando efeitos como a revelação do logotipo original em PNG surgindo por trás do brilho do neon.",
+      },
+    ],
+  },
+];
+
+const totalTasks = sections.reduce(
+  (total, section) => total + section.tasks.length,
+  0,
+);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Efeito de texto — Tutorial Lab</title>
+  </head>
+
+  <body>
+    <header>
+      <a href="/" class="logo">
+        Tutorial<span>Lab.</span>
+      </a>
+      <a href="/after-effects/" class="back">
+        ← After Effects
+      </a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">AFTER EFFECTS / TUTORIAL 01</p>
+        <h1>
+          Efeito Saber
+          <br />
+          After Effects<span>.</span>
+        </h1>
+        <p>
+          Como Fazer Logo Neon no Adobe After Effects (Plugin Saber)?
+          <br />
+          <br />
+          Este tutorial guia você passo a passo na criação de um efeito de neon
+          profissional para logotipos utilizando o After Effects e o plugin
+          gratuito Saber - Video Copilot.
+          <br />
+          <br />O procedimento abrange desde o rastreamento automático do vetor
+          até a emissão do feixe luminoso e sua animação de entrada.
+          <br />
+          <br />
+          Acompanhe cada orientação e marque as etapas conforme você executa o
+          procedimento.
+        </p>
+      </section>
+
+      <section class="progress">
+        <div>
+          <span>SEU PROGRESSO</span>
+          <strong id="progress-value">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill"></div>
+        </div>
+        <p id="progress-description">
+          0 de {totalTasks} orientações concluídas
+        </p>
+      </section>
+
+      <div class="tutorial-search">
+        <div class="search-input-wrapper">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="tutorial-search-input"
+            placeholder="Buscar neste tutorial..."
+            autocomplete="off"
+          />
+          <button id="tutorial-search-clear" type="button">
+            Limpar
+          </button>
+        </div>
+
+        <div
+          id="tutorial-search-results"
+          class="tutorial-search-results"
+          aria-live="polite"
+        ></div>
+      </div>
+
+      <section class="instructions">
+        {sections.map((section) => (
+          <article class="section">
+            <div class="section-heading">
+              <span class="number">{section.number}</span>
+
+              <div class="section-title">
+                <h2 set:html={section.title} />
+                <p>{section.description}</p>
+              </div>
+
+              <div class="section-progress">
+                <span class="section-percentage">0%</span>
+                <span class="section-count">0 de {section.tasks.length}</span>
+                <div class="section-progress-bar">
+                  <div class="section-progress-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tasks">
+              {section.tasks.map((task, index) =>
+                task.heading ? (
+                  <h4 class="task-heading">{task.heading}</h4>
+                ) : (
+                  <div class="task-item">
+                    <label class="task">
+                      <input
+                        type="checkbox"
+                        class="task-checkbox"
+                        data-id={`${section.number}-${index}`}
+                      />
+                      <span class="task-text" set:html={task.text || ""} />
+                    </label>
+
+                    {task.complement && (
+                      <div class="tutorial-instructions">
+                        {task.complement.title && (
+                          <p>{task.complement.title}</p>
+                        )}
+
+                        {task.complement.items && (
+                          <ul>
+                            {task.complement.items.map((item) => (
+                              <li>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {task.complement.table &&
+                          (task.complement.table.collapsible ? (
+                            <details
+                              class="tutorial-table-details"
+                              open={
+                                task.complement.table.initiallyOpen ?? false
+                              }
+                            >
+                              <summary>
+                                {task.complement.table.title ||
+                                  "Consultar tabela"}
+                              </summary>
+
+                              <div class="tutorial-table-wrap">
+                                <table class="tutorial-table">
+                                  <thead>
+                                    <tr>
+                                      {task.complement.table.headers.map(
+                                        (header) => (
+                                          <th>{header}</th>
+                                        ),
+                                      )}
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {task.complement.table.rows.map((row) => (
+                                      <tr>
+                                        {row.map((cell) => (
+                                          <td set:html={cell} />
+                                        ))}
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            </details>
+                          ) : (
+                            <div class="tutorial-table-wrap">
+                              <table class="tutorial-table">
+                                <thead>
+                                  <tr>
+                                    {task.complement.table.headers.map(
+                                      (header) => (
+                                        <th>{header}</th>
+                                      ),
+                                    )}
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {task.complement.table.rows.map((row) => (
+                                    <tr>
+                                      {row.map((cell) => (
+                                        <td set:html={cell} />
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          ))}
+                      </div>
+                    )}
+                  </div>
+                ),
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <div class="actions">
+        <button id="reset-button">Reiniciar checklist</button>
+        <a href="/after-effects/">Voltar aos tutoriais</a>
+      </div>
+    </main>
+
+    <footer>
+      <span>Tutorial Lab.</span>
+      <span>Aprenda fazendo.</span>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const checkboxes = Array.from(
+    document.querySelectorAll<HTMLInputElement>(".task-checkbox"),
+  );
+
+  const storageKey = "tutorial-lab-efeito-saber";
+
+  const progressValue = document.querySelector("#progress-value")!;
+  const progressFill = document.querySelector<HTMLElement>("#progress-fill")!;
+  const progressDescription = document.querySelector("#progress-description")!;
+  const resetButton = document.querySelector("#reset-button")!;
+
+  function updateProgress() {
+    const completed = checkboxes.filter((checkbox) => checkbox.checked).length;
+
+    const total = checkboxes.length;
+    const percentage = Math.round((completed / total) * 100);
+
+    progressValue.textContent = `${percentage}%`;
+    progressFill.style.width = `${percentage}%`;
+
+    progressDescription.textContent = `${completed} de ${total} orientações concluídas`;
+  }
+
+  function updateSectionProgress() {
+    const sections = document.querySelectorAll(".section");
+
+    sections.forEach((section) => {
+      const sectionCheckboxes = Array.from(
+        section.querySelectorAll<HTMLInputElement>(".task-checkbox"),
+      );
+
+      const completed = sectionCheckboxes.filter(
+        (checkbox) => checkbox.checked,
+      ).length;
+
+      const total = sectionCheckboxes.length;
+      const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      section.querySelector(".section-percentage")!.textContent =
+        `${percentage}%`;
+
+      section.querySelector(".section-count")!.textContent =
+        `${completed} de ${total}`;
+
+      section.querySelector<HTMLElement>(
+        ".section-progress-fill",
+      )!.style.width = `${percentage}%`;
+    });
+  }
+
+  function saveProgress() {
+    const completed = checkboxes
+      .filter((checkbox) => checkbox.checked)
+      .map((checkbox) => checkbox.dataset.id);
+
+    localStorage.setItem(storageKey, JSON.stringify(completed));
+
+    updateProgress();
+    updateSectionProgress();
+  }
+
+  const savedProgress = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+  checkboxes.forEach((checkbox) => {
+    checkbox.checked = savedProgress.includes(checkbox.dataset.id);
+
+    checkbox.addEventListener("change", saveProgress);
+  });
+
+  resetButton.addEventListener("click", () => {
+    if (!confirm("Deseja realmente reiniciar o checklist?")) return;
+
+    checkboxes.forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+
+    saveProgress();
+  });
+
+  // BUSCA DENTRO DO TUTORIAL
+
+  const searchInput = document.querySelector<HTMLInputElement>(
+    "#tutorial-search-input",
+  );
+
+  const searchClear = document.querySelector<HTMLButtonElement>(
+    "#tutorial-search-clear",
+  );
+
+  const searchResults = document.querySelector<HTMLElement>(
+    "#tutorial-search-results",
+  );
+
+  const searchableItems = Array.from(
+    document.querySelectorAll<HTMLElement>(".task-heading, .task-item"),
+  );
+
+  function normalizeText(text: string) {
+    return text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function performSearch() {
+    if (!searchInput || !searchResults || !searchClear) return;
+
+    const query = normalizeText(searchInput.value);
+
+    searchResults.replaceChildren();
+    searchClear.hidden = query.length === 0;
+
+    if (!query) return;
+
+    const matches = searchableItems.filter((item) =>
+      normalizeText(item.textContent || "").includes(query),
+    );
+
+    const count = document.createElement("p");
+
+    count.textContent =
+      matches.length === 1
+        ? "1 resultado encontrado"
+        : `${matches.length} resultados encontrados`;
+
+    searchResults.appendChild(count);
+
+    matches.forEach((item) => {
+      const section = item.closest(".section");
+
+      const sectionNumber =
+        section?.querySelector(".number")?.textContent?.trim() || "";
+
+      const sectionTitle =
+        section?.querySelector(".section-title h2")?.textContent?.trim() ||
+        "Tutorial";
+
+      const description = (item.textContent || "").replace(/\s+/g, " ").trim();
+
+      const resultButton = document.createElement("button");
+      resultButton.type = "button";
+      resultButton.className = "search-result";
+
+      const heading = document.createElement("div");
+      heading.className = "search-result-heading";
+
+      const number = document.createElement("span");
+      number.className = "search-result-number";
+      number.textContent = sectionNumber;
+
+      const title = document.createElement("span");
+      title.className = "search-result-title";
+      title.textContent = sectionTitle;
+
+      heading.append(number, title);
+
+      const snippet = document.createElement("p");
+      snippet.className = "search-result-snippet";
+
+      // Localiza o termo mesmo quando a busca não contém acentos.
+      const normalizedText = Array.from(description).map((character) =>
+        character
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase(),
+      );
+
+      const normalizedQuery = normalizeText(query);
+      const normalizedDescription = normalizedText.join("");
+      const matchPosition = normalizedDescription.indexOf(normalizedQuery);
+
+      if (matchPosition >= 0) {
+        const characters = Array.from(description);
+        const startPosition = Math.max(0, matchPosition - 55);
+        const endPosition = Math.min(
+          characters.length,
+          matchPosition + normalizedQuery.length + 95,
+        );
+
+        const excerpt = characters.slice(startPosition, endPosition).join("");
+
+        const excerptNormalized = Array.from(excerpt)
+          .map((character) =>
+            character
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .toLowerCase(),
+          )
+          .join("");
+
+        const localPosition = excerptNormalized.indexOf(normalizedQuery);
+
+        if (startPosition > 0) {
+          snippet.append("…");
+        }
+
+        const excerptCharacters = Array.from(excerpt);
+        const before = excerptCharacters.slice(0, localPosition).join("");
+        const highlighted = excerptCharacters
+          .slice(localPosition, localPosition + normalizedQuery.length)
+          .join("");
+        const after = excerptCharacters
+          .slice(localPosition + normalizedQuery.length)
+          .join("");
+
+        snippet.append(document.createTextNode(before));
+
+        const mark = document.createElement("mark");
+        mark.className = "search-highlight";
+        mark.textContent = highlighted;
+        snippet.append(mark);
+
+        snippet.append(document.createTextNode(after));
+
+        if (endPosition < characters.length) {
+          snippet.append("…");
+        }
+      } else {
+        snippet.textContent = description.slice(0, 150);
+      }
+
+      resultButton.append(heading, snippet);
+
+      resultButton.addEventListener("click", () => {
+        item.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+
+        item.classList.add("search-target");
+
+        setTimeout(() => {
+          item.classList.remove("search-target");
+        }, 1800);
+      });
+
+      searchResults.appendChild(resultButton);
+    });
+
+    if (matches.length === 0) {
+      const emptyMessage = document.createElement("p");
+      emptyMessage.textContent = "Nenhum resultado encontrado.";
+      searchResults.appendChild(emptyMessage);
+    }
+  }
+
+  searchInput?.addEventListener("input", performSearch);
+
+  searchClear?.addEventListener("click", () => {
+    if (!searchInput) return;
+
+    searchInput.value = "";
+    performSearch();
+    searchInput.focus();
+  });
+
+  updateProgress();
+</script>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap");
+
+  :global(.highlight) {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    color: #188038;
+    margin-left: 4px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Demais estilos existentes */
+
+  .tutorial-instructions {
+    margin-top: 0px;
+    margin-left: 35px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .tutorial-instructions p {
+    margin: 4px 0;
+    margin-bottom: 6px;
+  }
+
+  .tutorial-instructions ul {
+    margin: 4px 0 12px 8px;
+    padding-left: 16px;
+  }
+
+  .tutorial-instructions li {
+    margin-bottom: 2px;
+  }
+
+  .tutorial-instructions kbd {
+    color: #16834a;
+    font-family: monospace;
+    font-weight: 600;
+  }
+
+  body {
+    margin: 0;
+    background: #faf9f6;
+    color: #20201e;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #e7e5df;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .logo span,
+  h1 span {
+    color: #a18a6b;
+  }
+
+  .back {
+    font-size: 13px;
+    color: #77756f;
+  }
+
+  main {
+    max-width: 850px;
+    margin: auto;
+    padding: 0 30px;
+  }
+
+  .intro {
+    padding: 75px 0 45px;
+  }
+
+  .eyebrow {
+    color: #89877f;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(48px, 8vw, 76px);
+    letter-spacing: -4px;
+    margin: 25px 0 15px;
+  }
+
+  .intro > p:last-child {
+    color: #77756f;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  .progress {
+    padding: 25px;
+    background: #f0eee8;
+    margin-bottom: 65px;
+  }
+
+  .progress > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .progress span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #77756f;
+  }
+
+  .progress strong {
+    font-size: 24px;
+  }
+
+  .progress-track {
+    height: 5px;
+    background: #dcd9d1;
+    margin-top: 20px;
+    overflow: hidden;
+  }
+
+  #progress-fill {
+    width: 0;
+    height: 100%;
+    background: #8b7355;
+    transition: width 0.25s;
+  }
+
+  .progress-description {
+    font-size: 12px;
+    color: #77756f;
+    margin-bottom: 0;
+  }
+
+  .section {
+    margin-bottom: 65px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #e5e2da;
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e7e5df;
+  }
+
+  .number {
+    color: #a18a6b;
+    font-size: 35px;
+    font-weight: 700;
+    padding-top: 0;
+  }
+
+  h2 {
+    font-size: 24px;
+    margin: 0 0 8px;
+    letter-spacing: -1px;
+  }
+
+  .section {
+    margin-bottom: 65px;
+    padding-bottom: 40px;
+    border-bottom: 5px solid #e5e2da;
+  }
+
+  .section:last-child {
+    border-bottom: none;
+  }
+
+  .tasks {
+    padding-top: 15px;
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 5px;
+    cursor: pointer;
+  }
+
+  .task input {
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: #8b7355;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .task-text {
+    font-size: 14px;
+    line-height: 1.6;
+    transition: color 0.2s;
+  }
+
+  .task input:checked + .task-text {
+    color: #aaa8a1;
+    text-decoration: none;
+  }
+
+  .task input:checked + .task-text :global(.highlight) {
+    color: inherit;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e7e5df;
+    padding: 30px 0 70px;
+    gap: 15px;
+  }
+
+  button {
+    background: none;
+    border: 1px solid #d7d4cc;
+    padding: 12px 16px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .actions a {
+    color: #77756f;
+    font-size: 12px;
+  }
+
+  footer {
+    border-top: 1px solid #e7e5df;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    color: #89877f;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    header {
+      padding: 22px 20px;
+    }
+
+    main {
+      padding: 0 20px;
+    }
+
+    .actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    footer {
+      padding: 22px 20px;
+    }
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e7e5df;
+  }
+
+  .section-title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .section-title h2 {
+  margin: 0 0 10px 0;
+}
+
+.section-title p {
+  margin: 0;
+}
+
+  .section-progress {
+    width: 90px;
+    text-align: right;
+  }
+
+  .section-percentage {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .section-count {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  .section-progress-bar {
+    height: 3px;
+    background: #e8e6e0;
+    border-radius: 4px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .section-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #27966b;
+    transition: width 0.3s ease;
+  }
+
+  /* Seus estilos anteriores continuam aqui */
+
+  /* Estilos da tabela */
+  .tutorial-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    border: 1px solid #e5e2da;
+    border-radius: 8px;
+  }
+
+  /* Continue colando as demais regras da tabela aqui */
+
+  /* Espaçamento e distribuição da tabela */
+
+  .tutorial-table th,
+  .tutorial-table td {
+    padding: 5px 20px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .tutorial-table th:nth-child(1),
+  .tutorial-table td:nth-child(1) {
+    width: 20%;
+  }
+
+  .tutorial-table th:nth-child(2),
+  .tutorial-table td:nth-child(2) {
+    width: 25%;
+  }
+
+  .tutorial-table th:nth-child(3),
+  .tutorial-table td:nth-child(3) {
+    width: 55%;
+  }
+
+  .tutorial-table-details {
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+
+  .tutorial-table-details summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    background: #f0eee8;
+    border: 1px solid #e5e2da;
+    border-radius: 8px;
+    color: #333;
+    font-weight: 700;
+    font-size: 14px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tutorial-table-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tutorial-table-details summary::after {
+    content: "+";
+    font-size: 20px;
+    color: #188038;
+  }
+
+  .tutorial-table-details[open] summary::after {
+    content: "−";
+  }
+
+  .tutorial-table-details[open] summary {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .tutorial-table-details .tutorial-table-wrap {
+    margin-top: 0;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .task-heading {
+    margin: 32px 0 8px;
+    color: #8b8981;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tutorial-search {
+    margin-bottom: 36px;
+  }
+
+  .search-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    min-height: 54px;
+    background: #fff;
+    border: 1px solid #e5e2da;
+    border-radius: 8px;
+  }
+
+  .search-icon {
+    color: #8b8981;
+    font-size: 22px;
+  }
+
+  .search-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  .search-input-wrapper input::placeholder {
+    color: #aaa8a1;
+  }
+
+  .search-input-wrapper button {
+    border: none;
+    background: transparent;
+    color: #188038;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tutorial-search-results {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #77746d;
+  }
+
+  :global(.search-result) {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px 18px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e5e2da;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition:
+      background 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  :global(.search-result:hover) {
+    background: #faf9f6;
+    border-color: #c9c5b9;
+    transform: translateY(-1px);
+  }
+
+  :global(.search-result-heading) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  :global(.search-result-number) {
+    color: #188038;
+    font-family: "Roboto Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  :global(.search-result-title) {
+    color: #333;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  :global(.search-result-snippet) {
+    margin: 0;
+    color: #77746d;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  :global(.search-highlight) {
+    padding: 1px 3px;
+    background: #e5f2e7;
+    color: #188038;
+    font-weight: 700;
+    border-radius: 3px;
+  }
+
+  :global(.tutorial-search-results > p) {
+    margin: 12px 0;
+    color: #77746d;
+    font-size: 13px;
+  }
+
+  :global(.search-target) {
+    outline: 2px solid #188038;
+    outline-offset: 5px;
+    border-radius: 5px;
+  }
+</style>
